@@ -1,22 +1,36 @@
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>stop watch</title>
+    <title>Ultimate Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+   
 </head>
 <body>
-    <h1>Stop Watch</h1>
-<div class="time">
-<button onclick="start()">start</button>
-<button onclick="stop()">stop</button>
-<button onclick="reset()">reset</button>
 
+    <div class="stopwatch-container">
+        <div class="glass-circle">
+            <svg class="progress-ring" width="320" height="320">
+                <circle id="progress-bar" class="progress-ring__circle" 
+                        stroke="#00d4ff" stroke-width="6" stroke-linecap="round" 
+                        fill="transparent" r="140" cx="160" cy="160"/>
+            </svg>
 
-</div>
+            <div class="time-display">
+                <span id="hour">00</span>:<span id="minute">00</span>:<span id="second">00</span>
+            </div>
+        </div>
 
-
-
+        <div class="controls">
+            <button onclick="start()">Start</button>
+            <button class="btn-stop" onclick="stop()">Stop</button>
+            <button onclick="reset()">Reset</button>
+        </div>
+    </div>
 
     <script src="./app.js"></script>
 </body>

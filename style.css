@@ -1,0 +1,103 @@
+ 
+        :root {
+            --bg: #050505;
+            --accent: #00d4ff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* High-Level Background Animation */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            filter: blur(150px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.2;
+            animation: float 10s infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(50%, 50%); }
+        }
+
+        .stopwatch-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .glass-circle {
+            width: 320px;
+            height: 320px;
+            background: var(--glass);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .progress-ring {
+            position: absolute;
+            transform: rotate(-90deg);
+            pointer-events: none;
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.1s linear;
+            stroke-dasharray: 880; /* Circumference for r=140 */
+            stroke-dashoffset: 880;
+        }
+
+        .time-display {
+            font-size: 3.5rem;
+            font-weight: 200;
+            color: white;
+            letter-spacing: -2px;
+            z-index: 10;
+        }
+
+        .controls {
+            margin-top: 50px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        button:hover {
+            background: white;
+            color: black;
+            transform: translateY(-5px);
+        }
+
+        .btn-stop:hover { background: #ff4b2b; color: white; }
+    
